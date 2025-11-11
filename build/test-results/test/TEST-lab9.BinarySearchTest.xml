@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="lab9.BinarySearchTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-11-11T15:11:08.871Z" hostname="DESKTOP-LP1VJR2" time="0.055">
+  <properties/>
+  <testcase name="Boundary: first and last elements" classname="lab9.BinarySearchTest" time="0.043"/>
+  <testcase name="Loop=0: empty array -&gt; -1 (covers p-use low&lt;=high false on first check)" classname="lab9.BinarySearchTest" time="0.001"/>
+  <testcase name="Loop=1: single element found (covers c-use mid in return, p-use midVal==target)" classname="lab9.BinarySearchTest" time="0.001"/>
+  <testcase name="Precondition helper isSorted" classname="lab9.BinarySearchTest" time="0.004"/>
+  <testcase name="Not found: covers else-return -1 and p-use conditions" classname="lab9.BinarySearchTest" time="0.001"/>
+  <testcase name="Loop&gt;=2: search goes right then left (covers updates to low and high; All-Uses for low, high)" classname="lab9.BinarySearchTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

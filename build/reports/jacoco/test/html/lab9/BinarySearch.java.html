@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BinarySearch.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lab09-dataflow-testing</a> &gt; <a href="index.source.html" class="el_package">lab9</a> &gt; <span class="el_source">BinarySearch.java</span></div><h1>BinarySearch.java</h1><pre class="source lang-java linenums">
+package lab9;
+
+/**
+ * Iterative binary search over a sorted int[] array.
+ * Returns index of target or -1 if not found.
+ */
+public final class BinarySearch {
+
+    private BinarySearch() {}
+
+    public static int indexOf(int[] a, int target) {
+<span class="pc bpc" id="L13" title="1 of 2 branches missed.">        if (a == null) throw new IllegalArgumentException(&quot;a is null&quot;);              // L14</span>
+<span class="fc" id="L14">        int low = 0;                                                                  // L15 (D low)</span>
+<span class="fc" id="L15">        int high = a.length - 1;                                                      // L16 (D high, c-use a)</span>
+<span class="fc bfc" id="L16" title="All 2 branches covered.">        while (low &lt;= high) {                                                         // L17 (p-use low, high)</span>
+<span class="fc" id="L17">            int mid = low + (high - low) / 2;                                         // L18 (D mid, c-use low, high)</span>
+<span class="fc" id="L18">            int midVal = a[mid];                                                      // L19 (D midVal, c-use a, mid)</span>
+<span class="fc bfc" id="L19" title="All 2 branches covered.">            if (midVal == target) {                                                   // L20 (p-use midVal, target)</span>
+<span class="fc" id="L20">                return mid;                                                           // L21 (c-use mid)</span>
+<span class="fc bfc" id="L21" title="All 2 branches covered.">            } else if (midVal &lt; target) {                                             // L22 (p-use midVal, target)</span>
+<span class="fc" id="L22">                low = mid + 1;                                                        // L23 (D low, c-use mid)</span>
+            } else {                                                                   // L24
+<span class="fc" id="L24">                high = mid - 1;                                                       // L25 (D high, c-use mid)</span>
+            }                                                                          // L26
+<span class="fc" id="L26">        }                                                                              // L27</span>
+<span class="fc" id="L27">        return -1;                                                                     // L28</span>
+    }
+
+    /** Helper used by tests to make input precondition explicit. */
+    public static boolean isSorted(int[] a) {
+<span class="pc bpc" id="L32" title="1 of 2 branches missed.">        if (a == null) return true;</span>
+<span class="fc bfc" id="L33" title="All 2 branches covered.">        for (int i = 1; i &lt; a.length; i++) {</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">            if (a[i-1] &gt; a[i]) return false;</span>
+        }
+<span class="fc" id="L36">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.13.202504020838</span></div></body></html>
